@@ -582,4 +582,56 @@ input:focus, textarea:focus {
   .hero {
     padding: 4rem 0 3rem;
   }
+
+/* Mobile Responsiveness */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img, video, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  /* Stack multi-column project/seminar/about grids into 1 column */
+  .projects-grid,
+  .seminars-grid,
+  .about-grid,
+  .skills-grid,
+  .grid,
+  .cards {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Prevent fixed-width containers from overflowing */
+  .container,
+  section,
+  header,
+  footer,
+  nav {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    max-width: 100%;
+  }
+
+  /* Keep navbar links from squishing or overflowing */
+  nav ul,
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  /* Scale down large hero headings so words don't clip */
+  h1 {
+    font-size: 2rem !important;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: 1.5rem !important;
+  }
+}
 }
