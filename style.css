@@ -575,63 +575,126 @@ input:focus, textarea:focus {
   }
 }
 
-@media (max-width: 700px) {
-  .about-grid, .form-row {
-    grid-template-columns: 1fr;
-  }
-  .hero {
-    padding: 4rem 0 3rem;
-  }
+/* =========================================
+   RESPONSIVE (laptop is the default above)
+   ========================================= */
 
-/* Mobile Responsiveness */
-html, body {
-  max-width: 100%;
-  overflow-x: hidden;
+/* All screen sizes */
+html,
+body {
+  overflow-x: clip; /* stops sideways scroll without breaking the sticky navbar */
 }
 
-img, video, iframe {
+img,
+video,
+iframe {
   max-width: 100%;
   height: auto;
 }
 
-@media (max-width: 768px) {
-  /* Stack multi-column project/seminar/about grids into 1 column */
-  .projects-grid,
-  .seminars-grid,
-  .about-grid,
-  .skills-grid,
-  .grid,
-  .cards {
-    grid-template-columns: 1fr !important;
+.projects-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+
+section[id] {
+  scroll-margin-top: 4rem; /* headings don't hide under the navbar */
+}
+
+.contact-box,
+.timeline-main,
+.hero h1 {
+  overflow-wrap: break-word;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
 
-  /* Prevent fixed-width containers from overflowing */
-  .container,
-  section,
-  header,
-  footer,
-  nav {
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
-    max-width: 100%;
+  .hero {
+    padding: 4.5rem 0 3.5rem;
   }
 
-  /* Keep navbar links from squishing or overflowing */
-  nav ul,
+  .section {
+    padding: 3.5rem 0;
+  }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+  .container {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+
+  .nav-content {
+    flex-direction: column;
+    justify-content: center;
+    height: auto;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
   .nav-links {
     flex-wrap: wrap;
     justify-content: center;
+    gap: 0.4rem 1.1rem;
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  .hero {
+    padding: 3rem 0 2.5rem;
+  }
+
+  .section {
+    padding: 3rem 0;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  input,
+  textarea {
+    font-size: 1rem; /* prevents iPhone auto-zoom when typing */
+  }
+
+  .project-footer {
+    flex-wrap: wrap;
     gap: 0.75rem;
   }
 
-  /* Scale down large hero headings so words don't clip */
-  h1 {
-    font-size: 2rem !important;
-    line-height: 1.2;
+  .timeline-item {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  h2 {
-    font-size: 1.5rem !important;
+  .timeline-item:hover {
+    transform: none;
   }
-}
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .social-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 }
